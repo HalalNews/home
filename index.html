@@ -1,0 +1,1728 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HalalKola AI | دانلود برنامه هلال‌کلا ای‌آی</title>
+    <meta
+      name="description"
+      content="دانلود برنامه هلال‌کلا ای‌آی (HalalKola AI) برای اندروید، آیفون و ویندوز — اعلام قطعی برق، تعطیلی مدارس، هواشناسی و قیمت دلار و طلا."
+    />
+    <meta property="og:title" content="HalalKola AI | دانلود برنامه هلال‌کلا ای‌آی" />
+    <meta
+      property="og:description"
+      content="دانلود برنامه هلال‌کلا ای‌آی (HalalKola AI) برای اندروید، آیفون و ویندوز — اعلام قطعی برق، تعطیلی مدارس، هواشناسی و قیمت دلار و طلا."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#070708" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Vazirmatn:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #070708;
+        --surface: #111115;
+        --surface-alt: #101014;
+        --text: #fafafa;
+        --muted: #a1a1aa;
+        --border: rgba(255, 255, 255, 0.11);
+        --orange: #f97316;
+        --yellow: #facc15;
+        color-scheme: dark;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        font-family: "Vazirmatn", system-ui, -apple-system, sans-serif;
+        background-color: var(--bg);
+        color: var(--text);
+      }
+
+      body {
+        min-height: 100vh;
+        background-color: var(--bg);
+        color: var(--text);
+        overflow-x: hidden;
+        line-height: 1.65;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      button {
+        font-family: inherit;
+        cursor: pointer;
+      }
+
+      ::selection {
+        background: rgba(249, 115, 22, 0.3);
+        color: #fde68a;
+      }
+
+      .font-latin {
+        font-family: "Outfit", "Vazirmatn", sans-serif;
+      }
+
+      .tabular-nums {
+        font-variant-numeric: tabular-nums;
+      }
+
+      .container {
+        width: 100%;
+        max-width: 1152px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      @media (min-width: 640px) {
+        .container {
+          padding: 0 28px;
+        }
+      }
+
+      a:focus-visible,
+      button:focus-visible {
+        outline: 2px solid var(--yellow);
+        outline-offset: 2px;
+      }
+
+      /* Top Navigation Bar (3-zone contract) */
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        height: 64px;
+        border-bottom: 1px solid var(--border);
+        background: rgba(7, 7, 8, 0.86);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+      }
+
+      .topbar-inner {
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 32px;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 700;
+        font-size: 16px;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+
+      .nav-links {
+        display: none;
+        align-items: center;
+        gap: 28px;
+        font-size: 14px;
+        font-weight: 500;
+        color: #d4d4d8;
+      }
+
+      .nav-links a {
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition: color 150ms ease;
+      }
+
+      .nav-links a:hover {
+        color: var(--yellow);
+      }
+
+      @media (min-width: 768px) {
+        .nav-links {
+          display: flex;
+        }
+      }
+
+      /* Buttons */
+      .btn-gradient {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        min-height: 44px;
+        padding: 10px 20px;
+        border-radius: 12px;
+        border: 0;
+        background: linear-gradient(to left, var(--orange), var(--yellow));
+        color: #070708;
+        font-weight: 700;
+        font-size: 14px;
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .btn-gradient:hover {
+        transform: translateY(-2px);
+      }
+
+      .btn-gradient:active {
+        transform: translateY(0);
+      }
+
+      .btn-white {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        min-height: 48px;
+        padding: 12px 20px;
+        border-radius: 12px;
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        background: #ffffff;
+        color: #070708;
+        font-weight: 700;
+        font-size: 15px;
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1), background-color 160ms ease;
+      }
+
+      .btn-white:hover {
+        transform: translateY(-2px);
+        background: #fffbeb;
+      }
+
+      .btn-dark {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        min-height: 48px;
+        padding: 12px 20px;
+        border-radius: 12px;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        background: #131318;
+        color: #ffffff;
+        font-weight: 600;
+        font-size: 15px;
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1), border-color 160ms ease, color 160ms ease;
+      }
+
+      .btn-dark:hover {
+        transform: translateY(-2px);
+        border-color: rgba(250, 204, 21, 0.55);
+        color: var(--yellow);
+      }
+
+      /* Hero Section */
+      .hero {
+        position: relative;
+        overflow: hidden;
+        border-bottom: 1px solid var(--border);
+        padding: 44px 0 64px;
+      }
+
+      .hero-glow {
+        position: absolute;
+        top: -150px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 720px;
+        height: 420px;
+        border-radius: 999px;
+        background: radial-gradient(
+          circle,
+          rgba(249, 115, 22, 0.26) 0%,
+          rgba(250, 204, 21, 0.11) 45%,
+          transparent 72%
+        );
+        filter: blur(42px);
+        pointer-events: none;
+      }
+
+      .hero-grid {
+        position: relative;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 44px;
+        align-items: center;
+      }
+
+      @media (min-width: 1024px) {
+        .hero {
+          padding: 58px 0 84px;
+        }
+        .hero-grid {
+          grid-template-columns: 1.12fr 0.95fr;
+          gap: 36px;
+        }
+      }
+
+      .kicker {
+        font-size: 13px;
+        font-weight: 500;
+        color: rgba(252, 211, 77, 0.92);
+        margin-bottom: 14px;
+      }
+
+      h1 {
+        font-size: clamp(2.15rem, 4.2vw, 3.5rem);
+        font-weight: 800;
+        line-height: 1.22;
+        letter-spacing: -0.02em;
+        text-wrap: balance;
+      }
+
+      .grad-text {
+        background: linear-gradient(to left, #fcd34d, #fb923c, #f97316);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      .hero-desc {
+        margin-top: 18px;
+        max-width: 560px;
+        color: #d4d4d8;
+        font-size: 16px;
+        line-height: 1.8;
+      }
+
+      .hero-actions {
+        margin-top: 28px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      @media (min-width: 640px) {
+        .hero-actions {
+          flex-direction: row;
+          flex-wrap: wrap;
+          align-items: center;
+        }
+      }
+
+      .hero-meta {
+        margin-top: 16px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        font-size: 12px;
+        color: var(--muted);
+      }
+
+      /* Lightweight GPU-Composited 3D Device Stage */
+      .stage {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        perspective: 1200px;
+        padding: 12px 0;
+      }
+
+      .orbit-ring {
+        position: absolute;
+        width: 340px;
+        height: 340px;
+        border-radius: 999px;
+        border: 1px dashed rgba(249, 115, 22, 0.24);
+        animation: orbitSpin 28s linear infinite;
+        pointer-events: none;
+        will-change: transform;
+      }
+
+      .orbit-inner {
+        position: absolute;
+        width: 274px;
+        height: 274px;
+        border-radius: 999px;
+        border: 1px solid rgba(250, 204, 21, 0.14);
+        pointer-events: none;
+      }
+
+      @media (min-width: 640px) {
+        .orbit-ring {
+          width: 410px;
+          height: 410px;
+        }
+        .orbit-inner {
+          width: 330px;
+          height: 330px;
+        }
+      }
+
+      .phone-3d {
+        position: relative;
+        width: 100%;
+        max-width: 360px;
+        border-radius: 40px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        background: linear-gradient(145deg, #1b1b22 0%, #0b0b0e 100%);
+        padding: 10px;
+        box-shadow: 0 32px 75px -20px rgba(0, 0, 0, 0.92), 0 0 55px -18px rgba(249, 115, 22, 0.34);
+        transform-style: preserve-3d;
+        transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+        animation: floatPhone 7.5s ease-in-out infinite;
+        will-change: transform;
+      }
+
+      .phone-bezel {
+        position: relative;
+        overflow: hidden;
+        border-radius: 31px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        background: #070708;
+        height: 626px;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .phone-status-bar {
+        height: 26px;
+        background: #070708;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      }
+
+      .phone-notch {
+        width: 82px;
+        height: 15px;
+        border-radius: 999px;
+        background: #141418;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        pointer-events: none;
+      }
+
+      .demo-iframe {
+        width: 100%;
+        flex: 1;
+        min-height: 0;
+        border: 0;
+        display: block;
+        background: #f4f6fa;
+      }
+
+      .demo-caption {
+        margin-top: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        font-size: 12px;
+        color: var(--muted);
+      }
+
+      .demo-expand-btn {
+        border: 1px solid rgba(250, 204, 21, 0.35);
+        background: rgba(250, 204, 21, 0.08);
+        color: #fcd34d;
+        border-radius: 10px;
+        padding: 6px 12px;
+        font-size: 12px;
+        font-weight: 600;
+        transition: background-color 150ms ease, color 150ms ease;
+      }
+
+      .demo-expand-btn:hover {
+        background: var(--yellow);
+        color: #070708;
+      }
+
+      @keyframes floatPhone {
+        0%,
+        100% {
+          transform: translate3d(0, 0, 0) rotateX(2.5deg) rotateY(-4deg);
+        }
+        50% {
+          transform: translate3d(0, -8px, 0) rotateX(4.5deg) rotateY(-1.5deg);
+        }
+      }
+
+      @keyframes orbitSpin {
+        from {
+          transform: rotateZ(0deg);
+        }
+        to {
+          transform: rotateZ(360deg);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        .phone-3d,
+        .orbit-ring {
+          animation: none !important;
+        }
+      }
+
+      /* Sections */
+      .section {
+        border-bottom: 1px solid var(--border);
+        padding: 72px 0;
+      }
+
+      .section-head {
+        max-width: 660px;
+      }
+
+      .section-kicker {
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--orange);
+      }
+
+      .section-title {
+        margin-top: 8px;
+        font-size: clamp(1.5rem, 3vw, 2.2rem);
+        font-weight: 800;
+        line-height: 1.3;
+        text-wrap: balance;
+      }
+
+      .section-sub {
+        margin-top: 10px;
+        font-size: 15px;
+        color: var(--muted);
+      }
+
+      /* Asymmetric Bento Grid */
+      .bento {
+        margin-top: 38px;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      @media (min-width: 1024px) {
+        .bento {
+          grid-template-columns: repeat(3, 1fr);
+        }
+        .span-2 {
+          grid-column: span 2;
+        }
+      }
+
+      .card {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        border-radius: 18px;
+        border: 1px solid var(--border);
+        background: var(--surface-alt);
+        padding: 28px;
+        transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .card:hover {
+        transform: translateY(-4px);
+      }
+
+      .card.light {
+        background: #ffffff;
+        color: #070708;
+        border-color: rgba(255, 255, 255, 0.2);
+      }
+
+      .card.amber-tint {
+        border-color: rgba(250, 204, 21, 0.22);
+        background: linear-gradient(to bottom left, #15130e, #101014, #101014);
+      }
+
+      .card-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      .card-num {
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--orange);
+      }
+
+      .card-badge-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+
+      .card h3 {
+        margin-top: 18px;
+        font-size: 20px;
+        font-weight: 700;
+      }
+
+      .card p {
+        margin-top: 10px;
+        font-size: 15px;
+        color: #d4d4d8;
+      }
+
+      .card.light p {
+        color: #3f3f46;
+      }
+
+      .card-foot {
+        margin-top: 24px;
+        padding-top: 16px;
+        border-top: 1px solid var(--border);
+        font-size: 12px;
+        color: var(--muted);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .card.light .card-foot {
+        border-top-color: rgba(0, 0, 0, 0.1);
+        color: #52525b;
+      }
+
+      /* Download Hub */
+      .dl-grid {
+        margin-top: 42px;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 22px;
+      }
+
+      @media (min-width: 768px) {
+        .dl-grid {
+          grid-template-columns: repeat(3, 1fr);
+        }
+      }
+
+      .dl-card {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        border-radius: 18px;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        padding: 26px;
+        transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .dl-card:hover {
+        transform: translateY(-4px);
+      }
+
+      .dl-card.light {
+        background: #ffffff;
+        color: #070708;
+      }
+
+      .dl-card.android {
+        border-color: rgba(249, 115, 22, 0.4);
+      }
+
+      .icon-box {
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .ios-warn-box {
+        margin-top: 14px;
+        border-radius: 12px;
+        border: 1px solid rgba(249, 115, 22, 0.35);
+        background: #fff7ed;
+        color: #7c2d12;
+        padding: 10px 12px;
+        font-size: 12px;
+        font-weight: 500;
+        display: flex;
+        align-items: flex-start;
+        gap: 8px;
+      }
+
+      /* Install Guide */
+      .guide-wrap {
+        max-width: 820px;
+        margin: 0 auto;
+      }
+
+      .guide-header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 18px;
+      }
+
+      .guide-tabs {
+        display: inline-flex;
+        gap: 4px;
+        padding: 4px;
+        border-radius: 12px;
+        border: 1px solid var(--border);
+        background: var(--surface);
+      }
+
+      .guide-tab {
+        border: 0;
+        background: transparent;
+        color: var(--muted);
+        font-size: 13px;
+        font-weight: 600;
+        padding: 8px 14px;
+        border-radius: 8px;
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition: color 150ms ease, background-color 150ms ease;
+      }
+
+      .guide-tab:hover {
+        color: #ffffff;
+      }
+
+      .guide-tab.active {
+        background: linear-gradient(to left, var(--orange), var(--yellow));
+        color: #070708;
+      }
+
+      .guide-box {
+        margin-top: 24px;
+        border-radius: 18px;
+        border: 1px solid var(--border);
+        background: var(--surface-alt);
+        padding: 26px;
+      }
+
+      .guide-box-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        border-bottom: 1px solid var(--border);
+        padding-bottom: 16px;
+      }
+
+      .guide-list {
+        list-style: none;
+        margin-top: 20px;
+        display: grid;
+        gap: 16px;
+      }
+
+      .guide-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 14px;
+        font-size: 15px;
+        color: #d4d4d8;
+      }
+
+      .step-num {
+        width: 30px;
+        height: 30px;
+        border-radius: 8px;
+        border: 1px solid rgba(249, 115, 22, 0.35);
+        background: rgba(249, 115, 22, 0.1);
+        color: var(--orange);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-size: 13px;
+        flex-shrink: 0;
+      }
+
+      /* Footer */
+      footer {
+        background: #050506;
+        padding: 34px 0;
+        font-size: 12px;
+        color: var(--muted);
+      }
+
+      .footer-inner {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      @media (min-width: 640px) {
+        .footer-inner {
+          flex-direction: row;
+        }
+      }
+
+      .footer-links {
+        display: flex;
+        gap: 22px;
+      }
+
+      .footer-links a:hover {
+        color: var(--yellow);
+      }
+
+      /* Modals */
+      .modal-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 60;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        background: rgba(0, 0, 0, 0.84);
+        backdrop-filter: blur(6px);
+        -webkit-backdrop-filter: blur(6px);
+        padding: 16px;
+      }
+
+      .modal-backdrop.open {
+        display: flex;
+      }
+
+      .modal-box {
+        position: relative;
+        width: 100%;
+        max-width: 440px;
+        border-radius: 20px;
+        border: 1px solid rgba(250, 204, 21, 0.35);
+        background: var(--surface);
+        padding: 26px;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+      }
+
+      .modal-demo-box {
+        position: relative;
+        width: 100%;
+        max-width: 460px;
+        height: min(86vh, 760px);
+        border-radius: 24px;
+        border: 1px solid rgba(250, 204, 21, 0.35);
+        background: #0e1224;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
+      }
+
+      .modal-demo-head {
+        height: 48px;
+        padding: 0 14px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background: #111115;
+        border-bottom: 1px solid var(--border);
+        font-size: 13px;
+        font-weight: 700;
+      }
+
+      .modal-close {
+        position: absolute;
+        left: 16px;
+        top: 16px;
+        width: 34px;
+        height: 34px;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+        background: transparent;
+        color: var(--muted);
+        font-size: 18px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .modal-close:hover {
+        background: rgba(255, 255, 255, 0.06);
+        color: #ffffff;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <a href="#top" class="brand">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect width="24" height="24" rx="6" fill="#111115" stroke="#F97316" stroke-width="1.2" />
+            <path
+              fill="#F5B700"
+              d="M11.1 12.08c-2.33-4.51-.5-8.48.53-10.07C6.27 2.2 1.98 6.59 1.98 12c0 .14.02.28.02.42.62-.27 1.29-.42 2-.42 1.66 0 3.18.83 4.1 2.15A4.01 4.01 0 0 1 11 18c0 1.52-.87 2.83-2.12 3.51.98.32 2.03.5 3.11.5 3.5 0 6.58-1.8 8.37-4.52-2.36.23-6.98-.97-9.26-5.41z"
+            />
+          </svg>
+          <span class="font-latin">halalkola Ai</span>
+        </a>
+
+        <nav class="nav-links" aria-label="ناوبری اصلی">
+          <a href="#features">امکانات</a>
+          <a href="#preview">دموی زنده</a>
+          <a href="#download">دانلود</a>
+          <a href="#guide">راهنمای نصب</a>
+        </nav>
+
+        <a href="#download" class="btn-gradient">دانلود برنامه</a>
+      </div>
+    </header>
+
+    <main>
+      <section id="top" class="hero">
+        <div class="hero-glow" aria-hidden="true"></div>
+        <div class="container hero-grid">
+          <div>
+            <p class="kicker">دستیار هوشمند هلال‌کلا · اندروید، آیفون و ویندوز</p>
+            <h1>
+              هلال‌کلا ای‌آی؛
+              <br />
+              <span class="grad-text">اطلاعات حیاتی روزمره</span>
+              در یک نگاه
+            </h1>
+            <p class="hero-desc">
+              اعلام دقیق زمان قطعی برق، اطلاعیه‌های فوری تعطیلی مدارس، پیش‌بینی هواشناسی و نرخ لحظه‌ای دلار و طلا — سبک، دقیق و همیشه در دسترس.
+            </p>
+
+            <div class="hero-actions">
+              <a
+                href="https://updater-halal.mohammadrezahash.workers.dev/download"
+                class="btn-gradient"
+                style="min-height: 48px; padding: 12px 24px; font-size: 15px"
+              >
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M17.523 15.3414C17.0229 15.3414 16.6172 14.9357 16.6172 14.4356C16.6172 13.9355 17.0229 13.5298 17.523 13.5298C18.0231 13.5298 18.4288 13.9355 18.4288 14.4356C18.4288 14.9357 18.0231 15.3414 17.523 15.3414ZM6.47705 15.3414C5.97696 15.3414 5.57129 14.9357 5.57129 14.4356C5.57129 13.9355 5.97696 13.5298 6.47705 13.5298C6.97714 13.5298 7.38281 13.9355 7.38281 14.4356C7.38281 14.9357 6.97714 15.3414 6.47705 15.3414ZM17.8562 9.48204L19.6562 6.36426C19.7717 6.16426 19.7031 5.9085 19.5031 5.79298C19.3031 5.67747 19.0474 5.74603 18.9319 5.94603L17.1079 9.10514C15.5818 8.40903 13.8442 8.01953 12 8.01953C10.1558 8.01953 8.41821 8.40903 6.89209 9.10514L5.06812 5.94603C4.95261 5.74603 4.69685 5.67747 4.49685 5.79298C4.29685 5.9085 4.22829 6.16426 4.3438 6.36426L6.1438 9.48204C3.13328 11.1243 1.07645 14.178 0.851562 17.757H23.1484C22.9235 14.178 20.8667 11.1243 17.8562 9.48204Z"
+                  />
+                </svg>
+                <span>دانلود نسخه اندروید</span>
+              </a>
+
+              <button type="button" class="btn-white js-ios-trigger">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M18.71 19.5C17.88 20.74 17 21.95 15.66 21.97C14.32 22 13.89 21.18 12.37 21.18C10.84 21.18 10.37 21.95 9.09997 22C7.78997 22.05 6.79997 20.68 5.95997 19.47C4.24997 17 2.93997 12.45 4.69997 9.39C5.56997 7.87 7.12997 6.91 8.81997 6.88C10.1 6.86 11.32 7.75 12.1 7.75C12.89 7.75 14.37 6.68 15.92 6.84C16.57 6.87 18.39 7.1 19.56 8.82C19.47 8.88 17.39 10.1 17.41 12.63C17.44 15.65 20.06 16.66 20.09 16.67C20.06 16.74 19.67 18.11 18.71 19.5ZM13 3.5C13.73 2.67 14.94 2.04 15.94 2C16.07 3.17 15.6 4.35 14.9 5.19C14.21 6.04 13.07 6.7 11.95 6.61C11.8 5.46 12.36 4.26 13 3.5Z"
+                  />
+                </svg>
+                <span>دانلود آیفون و آیپد</span>
+              </button>
+
+              <a
+                href="https://halalnews.mohammadrezahash.workers.dev"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-dark"
+              >
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M3 5.45L10.94 4.36V11.42H3V5.45ZM11.88 4.22L21 2.95V11.42H11.88V4.22ZM3 12.35H10.94V19.45L3 18.35V12.35ZM11.88 12.35H21V20.85L11.88 19.58V12.35Z"
+                  />
+                </svg>
+                <span>نسخه ویندوز (PWA)</span>
+              </a>
+            </div>
+
+            <div class="hero-meta">
+              <span>نصب سریع و رایگان</span>
+              <span aria-hidden="true">·</span>
+              <span>حجم سبک و کم‌مصرف</span>
+              <span aria-hidden="true">·</span>
+              <span>کاربران آیفون حتماً با سافاری باز کنند</span>
+            </div>
+          </div>
+
+          <!-- Lightweight 3D Phone Frame with REAL Interactive halalkola Ai 1.6.1 Demo -->
+          <div id="preview" class="stage">
+            <div class="orbit-ring" aria-hidden="true"></div>
+            <div class="orbit-inner" aria-hidden="true"></div>
+
+            <div class="phone-3d" id="phone3d">
+              <div class="phone-bezel">
+                <div class="phone-status-bar" aria-hidden="true">
+                  <div class="phone-notch"></div>
+                </div>
+                <iframe
+                  id="demo-phone-frame"
+                  class="demo-iframe"
+                  title="دموی تعاملی برنامه halalkola Ai 1.6.1"
+                ></iframe>
+              </div>
+            </div>
+
+            <div class="demo-caption">
+              <span>پیش‌نمایش زنده و تعاملی برنامه</span>
+              <button type="button" class="demo-expand-btn" id="open-full-demo-btn">
+                نمایش بزرگ‌تر دمو
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="features" class="section">
+        <div class="container">
+          <div class="section-head">
+            <p class="section-kicker">قابلیت‌های اصلی هلال‌کلا ای‌آی</p>
+            <h2 class="section-title">چهار سرویس ضروری روزمره، یکپارچه در یک اپلیکیشن سبک</h2>
+            <p class="section-sub">
+              به‌جای گشتن در چندین کانال و سایت پراکنده، مهم‌ترین اطلاعات روزانه خود را دقیق و بدون تبلیغات مزاحم دریافت کنید.
+            </p>
+          </div>
+
+          <div class="bento">
+            <article class="card span-2">
+              <div>
+                <div class="card-top">
+                  <span class="card-num font-latin tabular-nums">01.</span>
+                  <span
+                    class="card-badge-icon"
+                    style="background: rgba(249, 115, 22, 0.12); border: 1px solid rgba(249, 115, 22, 0.25); color: #fb923c"
+                  >
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+                    </svg>
+                  </span>
+                </div>
+                <h3>اعلام دقیق زمان قطعی برق</h3>
+                <p>
+                  نمایش وضعیت قطعی برق روزانه متصل به سرور خانه بهداشت، اعلام ساعت احتمالی خاموشی و ارسال هشدار مرورگر پیش از قطع شدن برق.
+                </p>
+              </div>
+              <div class="card-foot">
+                <span>تفکیک بازه‌های زمانی</span>
+                <span aria-hidden="true">·</span>
+                <span>اطلاع‌رسانی تغییر ساعت</span>
+                <span aria-hidden="true">·</span>
+                <span>هشدار هوشمند</span>
+              </div>
+            </article>
+
+            <article class="card light">
+              <div>
+                <div class="card-top">
+                  <span class="card-num font-latin tabular-nums" style="color: #ea580c">02.</span>
+                  <span class="card-badge-icon" style="background: #070708; color: #facc15">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+                      <path d="M6 12v5c3 3 9 3 12 0v-5" />
+                    </svg>
+                  </span>
+                </div>
+                <h3>اعلام زمان تعطیلی مدارس</h3>
+                <p>
+                  انتشار فوری خبر تعطیلی یا غیرحضوری شدن مدارس در روزهای برودت یا آلودگی هوا به تفکیک مقاطع تحصیلی و روزهای پیش‌رو.
+                </p>
+              </div>
+              <div class="card-foot">
+                <span>اطلاعیه‌های رسمی</span>
+                <span aria-hidden="true">·</span>
+                <span>پوشش تمام مقاطع</span>
+              </div>
+            </article>
+
+            <article class="card">
+              <div>
+                <div class="card-top">
+                  <span class="card-num font-latin tabular-nums" style="color: #fcd34d">03.</span>
+                  <span
+                    class="card-badge-icon"
+                    style="background: rgba(250, 204, 21, 0.12); border: 1px solid rgba(250, 204, 21, 0.25); color: #fcd34d"
+                  >
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M12 2v2" />
+                      <path d="m4.93 4.93 1.41 1.41" />
+                      <path d="M20 12h2" />
+                      <path d="m19.07 4.93-1.41 1.41" />
+                      <path d="M15.947 12.65a4 4 0 0 0-5.925-4.128" />
+                      <path d="M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6Z" />
+                    </svg>
+                  </span>
+                </div>
+                <h3>هواشناسی ۲۴ ساعته و ۷ روزه</h3>
+                <p>
+                  پیش‌بینی ساعتی و هفتگی دما، احتمال بارش، رطوبت، باد و پشتیبانی از جست‌وجوی شهرها یا موقعیت‌یابی GPS.
+                </p>
+              </div>
+              <div class="card-foot">
+                <span>پیش‌فرض بابل و مازندران</span>
+                <span aria-hidden="true">·</span>
+                <span>جست‌وجوی شهرها</span>
+              </div>
+            </article>
+
+            <article class="card span-2 amber-tint">
+              <div>
+                <div class="card-top">
+                  <span class="card-num font-latin tabular-nums" style="color: #facc15">04.</span>
+                  <span
+                    class="card-badge-icon"
+                    style="background: rgba(250, 204, 21, 0.15); border: 1px solid rgba(250, 204, 21, 0.3); color: #fde047"
+                  >
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="22 7 13.5 15.5 8.5 10.5 2 17" />
+                      <polyline points="16 7 22 7 22 13" />
+                    </svg>
+                  </span>
+                </div>
+                <h3>اعلام قیمت لحظه‌ای دلار و طلا</h3>
+                <p>
+                  مشاهده سریع و بی‌واسطه قیمت دلار آزاد و طلای ۱۸ عیار با بروزرسانی خودکار و تنظیم بازه زمانی دلخواه.
+                </p>
+              </div>
+              <div class="card-foot">
+                <span>نرخ دلار آزاد</span>
+                <span aria-hidden="true">·</span>
+                <span>طلای ۱۸ عیار</span>
+                <span aria-hidden="true">·</span>
+                <span>بروزرسانی خودکار</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="download" class="section">
+        <div class="container">
+          <div style="text-align: center; max-width: 640px; margin: 0 auto">
+            <p class="section-kicker" style="color: var(--yellow)">دریافت مستقیم هلال‌کلا ای‌آی</p>
+            <h2 class="section-title">نسخه مناسب دستگاه خود را انتخاب کنید</h2>
+            <p class="section-sub">
+              تمام نسخه‌ها به صورت مستقیم و رایگان برای سیستم‌عامل‌های اندروید، آیفون/آیپد و ویندوز آماده دانلود هستند.
+            </p>
+          </div>
+
+          <div class="dl-grid">
+            <div class="dl-card android">
+              <div>
+                <div style="display: flex; align-items: center; justify-content: space-between">
+                  <span class="icon-box" style="background: linear-gradient(135deg, #f97316, #facc15); color: #070708">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path
+                        d="M17.523 15.3414C17.0229 15.3414 16.6172 14.9357 16.6172 14.4356C16.6172 13.9355 17.0229 13.5298 17.523 13.5298C18.0231 13.5298 18.4288 13.9355 18.4288 14.4356C18.4288 14.9357 18.0231 15.3414 17.523 15.3414ZM6.47705 15.3414C5.97696 15.3414 5.57129 14.9357 5.57129 14.4356C5.57129 13.9355 5.97696 13.5298 6.47705 13.5298C6.97714 13.5298 7.38281 13.9355 7.38281 14.4356C7.38281 14.9357 6.97714 15.3414 6.47705 15.3414ZM17.8562 9.48204L19.6562 6.36426C19.7717 6.16426 19.7031 5.9085 19.5031 5.79298C19.3031 5.67747 19.0474 5.74603 18.9319 5.94603L17.1079 9.10514C15.5818 8.40903 13.8442 8.01953 12 8.01953C10.1558 8.01953 8.41821 8.40903 6.89209 9.10514L5.06812 5.94603C4.95261 5.74603 4.69685 5.67747 4.49685 5.79298C4.29685 5.9085 4.22829 6.16426 4.3438 6.36426L6.1438 9.48204C3.13328 11.1243 1.07645 14.178 0.851562 17.757H23.1484C22.9235 14.178 20.8667 11.1243 17.8562 9.48204Z"
+                      />
+                    </svg>
+                  </span>
+                  <span class="font-latin" style="font-size: 12px; font-weight: 600; color: #fb923c">APK · Android 8+</span>
+                </div>
+                <h3 style="margin-top: 22px; font-size: 20px; font-weight: 700">نسخه اندروید</h3>
+                <p style="margin-top: 8px; font-size: 14px; color: #a1a1aa">
+                  فایل نصبی مستقیم اپلیکیشن اندروید با پشتیبانی از اعلان‌های سریع و مصرف بسیار کم باتری.
+                </p>
+              </div>
+              <div style="margin-top: 28px">
+                <a
+                  href="https://updater-halal.mohammadrezahash.workers.dev/download"
+                  class="btn-gradient"
+                  style="width: 100%; min-height: 48px"
+                >
+                  <span>دانلود برای اندروید</span>
+                </a>
+                <p style="margin-top: 10px; text-align: center; font-size: 12px; color: #71717a">
+                  لینک مستقیم · آپدیت خودکار
+                </p>
+              </div>
+            </div>
+
+            <div class="dl-card light">
+              <div>
+                <div style="display: flex; align-items: center; justify-content: space-between">
+                  <span class="icon-box" style="background: #070708; color: #facc15">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path
+                        d="M18.71 19.5C17.88 20.74 17 21.95 15.66 21.97C14.32 22 13.89 21.18 12.37 21.18C10.84 21.18 10.37 21.95 9.09997 22C7.78997 22.05 6.79997 20.68 5.95997 19.47C4.24997 17 2.93997 12.45 4.69997 9.39C5.56997 7.87 7.12997 6.91 8.81997 6.88C10.1 6.86 11.32 7.75 12.1 7.75C12.89 7.75 14.37 6.68 15.92 6.84C16.57 6.87 18.39 7.1 19.56 8.82C19.47 8.88 17.39 10.1 17.41 12.63C17.44 15.65 20.06 16.66 20.09 16.67C20.06 16.74 19.67 18.11 18.71 19.5ZM13 3.5C13.73 2.67 14.94 2.04 15.94 2C16.07 3.17 15.6 4.35 14.9 5.19C14.21 6.04 13.07 6.7 11.95 6.61C11.8 5.46 12.36 4.26 13 3.5Z"
+                      />
+                    </svg>
+                  </span>
+                  <span class="font-latin" style="font-size: 12px; font-weight: 600; color: #52525b">iOS / iPadOS</span>
+                </div>
+                <h3 style="margin-top: 22px; font-size: 20px; font-weight: 700">نسخه آیفون و آیپد</h3>
+                <p style="margin-top: 8px; font-size: 14px; color: #3f3f46">
+                  نصب مستقیم از طریق پروفایل وب‌اپلیکیشن روی صفحه اصلی آیفون و آیپد بدون نیاز به اپ‌استور.
+                </p>
+                <div class="ios-warn-box">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ea580c" stroke-width="2.2" style="flex-shrink: 0; margin-top: 2px" aria-hidden="true">
+                    <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z" />
+                    <path d="M12 9v4" />
+                    <path d="M12 17h.01" />
+                  </svg>
+                  <span>پیش از دانلود حتماً با مرورگر <strong>Safari</strong> وارد شوید.</span>
+                </div>
+              </div>
+              <div style="margin-top: 24px">
+                <button
+                  type="button"
+                  class="btn-dark js-ios-trigger"
+                  style="width: 100%; background: #070708; color: #ffffff; border-color: #070708"
+                >
+                  <span>دانلود برای آیفون / آیپد</span>
+                </button>
+                <p style="margin-top: 10px; text-align: center; font-size: 12px; color: #52525b">
+                  پروفایل رسمی · نیازمند سافاری
+                </p>
+              </div>
+            </div>
+
+            <div class="dl-card">
+              <div>
+                <div style="display: flex; align-items: center; justify-content: space-between">
+                  <span
+                    class="icon-box"
+                    style="background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.14); color: #ffffff"
+                  >
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path
+                        d="M3 5.45L10.94 4.36V11.42H3V5.45ZM11.88 4.22L21 2.95V11.42H11.88V4.22ZM3 12.35H10.94V19.45L3 18.35V12.35ZM11.88 12.35H21V20.85L11.88 19.58V12.35Z"
+                      />
+                    </svg>
+                  </span>
+                  <span class="font-latin" style="font-size: 12px; font-weight: 600; color: #fcd34d">Windows PWA</span>
+                </div>
+                <h3 style="margin-top: 22px; font-size: 20px; font-weight: 700">نسخه ویندوز (PWA)</h3>
+                <p style="margin-top: 8px; font-size: 14px; color: #a1a1aa">
+                  اجرای فوری در مرورگر ویندوز ۱۰ و ۱۱ با قابلیت نصب به‌صورت نرم‌افزار مستقل روی دسکتاپ.
+                </p>
+              </div>
+              <div style="margin-top: 28px">
+                <a
+                  href="https://halalnews.mohammadrezahash.workers.dev"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn-dark"
+                  style="width: 100%; border-color: rgba(250, 204, 21, 0.5); color: #fcd34d"
+                >
+                  <span>باز کردن و نصب روی ویندوز</span>
+                </a>
+                <p style="margin-top: 10px; text-align: center; font-size: 12px; color: #71717a">
+                  سازگار با Edge و Chrome
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="guide" class="section" style="border-bottom: 0">
+        <div class="container guide-wrap">
+          <div class="guide-header">
+            <div>
+              <p class="section-kicker">نصب آسان در کمتر از یک دقیقه</p>
+              <h2 class="section-title">راهنمای گام‌به‌گام نصب</h2>
+            </div>
+
+            <div class="guide-tabs" role="tablist" aria-label="انتخاب سیستم‌عامل برای راهنما">
+              <button type="button" role="tab" aria-selected="false" class="guide-tab" data-guide="android">
+                اندروید
+              </button>
+              <button type="button" role="tab" aria-selected="true" class="guide-tab active" data-guide="ios">
+                آیفون و آیپد
+              </button>
+              <button type="button" role="tab" aria-selected="false" class="guide-tab" data-guide="windows">
+                ویندوز (PWA)
+              </button>
+            </div>
+          </div>
+
+          <div class="guide-box">
+            <div class="guide-box-head">
+              <strong id="guide-title" style="font-size: 18px">راهنمای نصب در آیفون و آیپد</strong>
+              <span id="guide-note" style="font-size: 13px; font-weight: 500; color: #fcd34d">
+                توجه مهم: لینک دانلود را حتماً با مرورگر سافاری (Safari) باز کنید
+              </span>
+            </div>
+            <ol class="guide-list" id="guide-list"></ol>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container footer-inner">
+        <div style="display: flex; align-items: center; gap: 8px">
+          <strong class="font-latin" style="color: #ffffff; font-size: 14px">halalkola Ai</strong>
+          <span aria-hidden="true">·</span>
+          <span>هلال‌کلا ای‌آی</span>
+        </div>
+
+        <nav class="footer-links" aria-label="لینک‌های فوتر">
+          <a href="#features">امکانات</a>
+          <a href="#preview">دموی زنده</a>
+          <a href="#download">دانلود</a>
+          <a href="#guide">راهنمای نصب</a>
+        </nav>
+
+        <div>© 2026 HalalKola AI</div>
+      </div>
+    </footer>
+
+    <!-- Safari Warning Modal for iOS -->
+    <div
+      class="modal-backdrop"
+      id="ios-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="ios-modal-title"
+    >
+      <div class="modal-box">
+        <button type="button" class="modal-close" id="ios-modal-close" aria-label="بستن پنجره">×</button>
+
+        <div
+          style="
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: rgba(250, 204, 21, 0.14);
+            border: 1px solid rgba(250, 204, 21, 0.35);
+            color: #facc15;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+          "
+        >
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z" />
+            <path d="M12 9v4" />
+            <path d="M12 17h.01" />
+          </svg>
+        </div>
+
+        <h3 id="ios-modal-title" style="margin-top: 16px; font-size: 20px; font-weight: 800; color: #ffffff">
+          هشدار مهم پیش از دانلود نسخه آیفون و آیپد
+        </h3>
+
+        <p style="margin-top: 10px; font-size: 14px; color: #d4d4d8">
+          برای نصب صحیح پروفایل <strong style="color: #ffffff">HalalKola AI</strong> روی آیفون یا آیپد، حتماً باید این صفحه را با مرورگر <strong style="color: #fcd34d">سافاری (Safari)</strong> باز کرده باشید.
+        </p>
+
+        <div
+          style="
+            margin-top: 14px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background: #070708;
+            padding: 12px 14px;
+            font-size: 13px;
+            color: #a1a1aa;
+          "
+        >
+          اگر لینک را از داخل تلگرام، اینستاگرام یا مرورگر کروم باز کرده‌اید، ابتدا لینک صفحه را کپی کرده و در <strong style="color: #ffffff">Safari</strong> باز کنید.
+        </div>
+
+        <div style="margin-top: 20px; display: flex; flex-direction: column; gap: 10px">
+          <a
+            href="https://github.com/adsfghnmj/HalalKolaAIupdate/releases/download/updater/HalalKolaAI.mobileconfig"
+            id="ios-confirm-link"
+            class="btn-gradient"
+            style="width: 100%; min-height: 48px"
+          >
+            با سافاری هستم، شروع دانلود
+          </a>
+          <button type="button" id="ios-copy-btn" class="btn-dark" style="width: 100%; min-height: 44px; font-size: 13px">
+            کپی لینک صفحه برای باز کردن در Safari
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Fullscreen Demo Modal -->
+    <div
+      class="modal-backdrop"
+      id="full-demo-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="full-demo-title"
+    >
+      <div class="modal-demo-box">
+        <div class="modal-demo-head">
+          <span id="full-demo-title" class="font-latin">halalkola Ai 1.6.1 · Live Demo</span>
+          <button
+            type="button"
+            id="full-demo-close"
+            style="
+              border: 1px solid rgba(255, 255, 255, 0.16);
+              background: transparent;
+              color: #fafafa;
+              border-radius: 8px;
+              padding: 4px 10px;
+              font-size: 12px;
+            "
+          >
+            بستن
+          </button>
+        </div>
+        <iframe
+          id="full-demo-frame"
+          class="demo-iframe"
+          style="flex: 1"
+          title="نسخه نمایشی کامل halalkola Ai 1.6.1"
+        ></iframe>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        var DEMO_HTML = [
+          '<!DOCTYPE html>',
+          '<html lang="fa" dir="rtl" data-theme="light">',
+          '<head>',
+          '  <meta charset="UTF-8">',
+          '  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">',
+          '  <title>halalkola Ai 1.6.1 (نسخه نمایشی آفلاین)</title>',
+          '  <meta name="theme-color" content="#0E1224">',
+          '  <link rel="preconnect" href="https://fonts.googleapis.com">',
+          '  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>',
+          '  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">',
+          '  <script>',
+          '    (function(){try{var m=localStorage.getItem("hk_theme")||"system";var d=m==="dark"||(m==="system"&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.setAttribute("data-theme",d?"dark":"light");}catch(e){}})();',
+          '  <' + '/script>',
+          '  <style>',
+          '    :root{--bg:#F4F6FA;--surface:#FFFFFF;--surface-var:#E8EDF6;--text:#0F172A;--muted:#475569;--primary:#191D3A;--on-primary:#FFFFFF;--primary-c:#E2E7F7;--on-primary-c:#11152B;--secondary:#A66B00;--emerald:#047857;--gold:#F5B700;--sky:#0284C7;--coral:#EF4444;--amber:#F59E0B;--outline:rgba(203,213,225,0.75);--nav-bg:rgba(255,255,255,0.92);--card-shadow:0 6px 20px -6px rgba(15,23,42,0.07);--radius-lg:20px;--radius-md:16px;--radius-sm:12px;}',
+          '    html[data-theme="dark"]{--bg:#0E1224;--surface:#181D3A;--surface-var:#22284C;--text:#F8FAFC;--muted:#CBD5E1;--primary:#F5B700;--on-primary:#191D3A;--primary-c:#3E3007;--on-primary-c:#FFE599;--secondary:#38BDF8;--emerald:#10B981;--gold:#F5B700;--sky:#38BDF8;--coral:#EF4444;--amber:#F59E0B;--outline:rgba(66,77,128,0.58);--nav-bg:rgba(24,29,58,0.94);--card-shadow:0 10px 24px -8px rgba(0,0,0,0.42),inset 0 1px 0 rgba(255,255,255,0.04);}',
+          '    *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}',
+          '    html{scrollbar-width:thin;scrollbar-color:rgba(148,163,184,0.35) transparent;}',
+          '    ::-webkit-scrollbar{width:4px;height:4px;}',
+          '    ::-webkit-scrollbar-thumb{background:rgba(148,163,184,0.38);border-radius:999px;}',
+          '    body{font-family:"Vazirmatn",system-ui,-apple-system,Tahoma,sans-serif;background:var(--bg);color:var(--text);direction:rtl;line-height:1.5;min-height:100vh;padding-bottom:64px;overflow-x:hidden;-webkit-font-smoothing:antialiased;transition:background .2s ease,color .2s ease;}',
+          '    .ico{display:inline-block;vertical-align:middle;flex-shrink:0;}.hidden{display:none!important;}',
+          '    .topbar{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 88%,transparent);border-bottom:1px solid var(--outline);backdrop-filter:blur(12px);}',
+          '    .topbar-inner{max-width:680px;margin:0 auto;height:48px;padding:0 12px;display:grid;grid-template-columns:38px 1fr 38px;align-items:center;}',
+          '    .brand{grid-column:2;display:flex;align-items:center;justify-content:center;gap:8px;font-size:1.02rem;font-weight:800;color:var(--text);letter-spacing:-0.2px;}',
+          '    .brand-logo{width:28px;height:28px;border-radius:9px;border:1px solid rgba(245,183,0,0.32);box-shadow:0 4px 10px rgba(0,0,0,0.18);background:linear-gradient(145deg,#21274d,#12152b);flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;color:#F5B700;}',
+          '    .top-icon-btn{grid-column:3;width:36px;height:36px;border-radius:11px;border:1px solid var(--outline);background:var(--surface);color:var(--text);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .12s,background .15s;}',
+          '    .top-icon-btn:active{transform:scale(0.94);}',
+          '    .top-icon-btn.active{background:var(--primary-c);color:var(--on-primary-c);border-color:var(--primary);}',
+          '    .main-wrap{max-width:640px;margin:0 auto;padding:10px 12px 12px;display:flex;flex-direction:column;gap:10px;}',
+          '    .home-stack{display:flex;flex-direction:column;gap:10px;}',
+          '    .m3-card{background:var(--surface);border:1px solid var(--outline);border-radius:var(--radius-lg);padding:12px 14px;position:relative;overflow:hidden;box-shadow:var(--card-shadow);contain:layout style;}',
+          '    .sync-banner{background:var(--surface);border:1px solid rgba(16,185,129,0.38);border-radius:12px;padding:6px 11px;display:flex;align-items:center;gap:8px;font-size:0.78rem;font-weight:600;box-shadow:var(--card-shadow);}',
+          '    .sync-banner.syncing{border-color:var(--primary);}',
+          '    .clock-card{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 13px;}',
+          '    .clock-pill{background:var(--primary-c);color:var(--on-primary-c);border-radius:14px;padding:6px 12px;text-align:center;min-width:96px;border:1px solid color-mix(in srgb,var(--primary) 16%,transparent);}',
+          '    .clock-pill-lbl{display:flex;align-items:center;justify-content:center;gap:4px;font-size:0.68rem;font-weight:700;opacity:0.85;}',
+          '    .clock-pill-time{font-size:1.18rem;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.25;}',
+          '    .power-card{border-width:1.5px;padding:13px 14px;}',
+          '    .power-glow{position:absolute;inset:0;pointer-events:none;opacity:0.18;}',
+          '    .power-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px;position:relative;}',
+          '    .icon-box{width:36px;height:36px;border-radius:11px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;}',
+          '    .status-pill{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;font-size:0.72rem;font-weight:700;border:1px solid currentColor;white-space:nowrap;}',
+          '    .status-dot{width:7px;height:7px;border-radius:50%;background:currentColor;}',
+          '    .power-headline{font-size:1.12rem;font-weight:800;line-height:1.35;margin-bottom:8px;position:relative;}',
+          '    .sub-box{background:var(--surface-var);border-radius:11px;padding:7px 10px;display:flex;align-items:center;gap:7px;color:var(--muted);font-size:0.78rem;position:relative;}',
+          '    .market-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}',
+          '    .price-mini-card{padding:11px 12px;display:flex;flex-direction:column;justify-content:space-between;gap:8px;}',
+          '    .price-mini-head{display:flex;align-items:center;gap:8px;}',
+          '    .price-mini-title{font-size:0.8rem;font-weight:700;color:var(--muted);line-height:1.25;}',
+          '    .price-mini-foot{display:flex;align-items:baseline;justify-content:space-between;gap:4px;}',
+          '    .price-val{font-size:1.15rem;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.15;}',
+          '    .price-unit{font-size:0.72rem;font-weight:700;}',
+          '    .btn{font-family:inherit;cursor:pointer;border:1px solid transparent;border-radius:13px;min-height:40px;padding:8px 14px;font-size:0.88rem;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:7px;transition:transform .1s,opacity .15s,background .15s;text-decoration:none;}',
+          '    .btn:active{transform:scale(0.98);}.btn:disabled{opacity:0.65;cursor:not-allowed;}',
+          '    .btn-primary{width:100%;background:var(--primary);color:var(--on-primary);height:44px;border-radius:14px;font-size:0.9rem;box-shadow:0 8px 18px -6px color-mix(in srgb,var(--primary) 42%,transparent);}',
+          '    .btn-tonal{background:var(--primary-c);color:var(--on-primary-c);}',
+          '    .btn-outline{background:transparent;border-color:var(--outline);color:var(--text);}',
+          '    .m3-input{font-family:inherit;width:100%;min-height:40px;padding:8px 12px;border-radius:12px;border:1px solid var(--outline);background:var(--bg);color:var(--text);font-size:0.84rem;}',
+          '    .m3-input:focus{outline:2px solid var(--primary);border-color:transparent;}',
+          '    .wx-search-wrap{position:relative;flex:1;}',
+          '    .wx-dropdown{position:absolute;top:calc(100% + 5px);left:0;right:0;background:var(--surface);border:1px solid var(--outline);border-radius:14px;z-index:35;max-height:200px;overflow-y:auto;box-shadow:0 14px 30px rgba(0,0,0,0.22);}',
+          '    .wx-drop-item{width:100%;text-align:right;background:transparent;border:0;border-bottom:1px solid var(--outline);color:var(--text);padding:9px 12px;font-family:inherit;font-size:0.84rem;display:flex;align-items:center;gap:7px;cursor:pointer;}',
+          '    .wx-drop-item:hover{background:var(--surface-var);}',
+          '    .wx-hero-temp{font-size:2.1rem;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums;}',
+          '    .wx-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding-top:9px;border-top:1px solid var(--outline);text-align:center;}',
+          '    .wx-hourly{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin;}',
+          '    .wx-hour-card{min-width:74px;background:var(--surface);border:1px solid var(--outline);border-radius:14px;padding:8px 6px;text-align:center;flex-shrink:0;display:flex;flex-direction:column;align-items:center;gap:3px;box-shadow:var(--card-shadow);}',
+          '    .wx-daily-card{background:var(--surface);border:1px solid var(--outline);border-radius:15px;padding:9px 12px;display:flex;flex-direction:column;gap:6px;box-shadow:var(--card-shadow);}',
+          '    .taatili-hero-closed{border-color:rgba(239,68,68,0.6);background:linear-gradient(135deg,rgba(239,68,68,0.14),var(--surface));}',
+          '    .taatili-hero-upcoming{border-color:rgba(245,158,11,0.65);background:linear-gradient(135deg,rgba(245,158,11,0.14),var(--surface));}',
+          '    .taatili-hero-open{border-color:rgba(16,185,129,0.55);background:linear-gradient(135deg,rgba(16,185,129,0.12),var(--surface));}',
+          '    .opt-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;}',
+          '    .opt-pill{width:100%;background:var(--surface-var);border:1px solid var(--outline);border-radius:12px;padding:9px 6px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--text);font-family:inherit;font-size:0.76rem;font-weight:700;text-align:center;transition:all .15s;}',
+          '    .opt-pill.selected{background:var(--primary-c);border-color:var(--primary);color:var(--on-primary-c);}',
+          '    .bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:45;background:var(--nav-bg);border-top:1px solid var(--outline);backdrop-filter:blur(12px);padding:6px 10px calc(6px + env(safe-area-inset-bottom,0px));}',
+          '    .bottom-nav-inner{max-width:640px;margin:0 auto;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:6px;}',
+          '    .nav-btn{font-family:inherit;background:transparent;border:0;color:var(--muted);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px 6px;border-radius:13px;cursor:pointer;min-height:44px;font-size:0.74rem;font-weight:600;transition:background .15s,color .15s;}',
+          '    .nav-btn.active{color:var(--primary);background:var(--primary-c);font-weight:700;}',
+          '    .nav-taatili-center{font-family:inherit;background:linear-gradient(135deg,#EF4444,#DC2626);color:#FFFFFF;border:1.5px solid rgba(255,255,255,0.22);border-radius:999px;padding:6px 13px;min-height:42px;display:inline-flex;align-items:center;justify-content:center;gap:5px;font-size:0.78rem;font-weight:800;cursor:pointer;box-shadow:0 6px 16px rgba(239,68,68,0.34);white-space:nowrap;transition:transform .12s;}',
+          '    .nav-taatili-center:active{transform:scale(0.96);}',
+          '    .nav-taatili-center.active{background:#DC2626;box-shadow:0 0 0 3px rgba(239,68,68,0.28),0 8px 18px rgba(239,68,68,0.42);}',
+          '    #confetti-canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:90;}',
+          '    .spin{animation:spin 1s linear infinite;}',
+          '    @keyframes spin{to{transform:rotate(360deg);}}',
+          '  </style>',
+          '</head>',
+          '<body>',
+          '  <canvas id="confetti-canvas" class="hidden"></canvas>',
+          '  <header class="topbar"><div class="topbar-inner"><div></div><div class="brand"><span class="brand-logo" aria-hidden="true"><svg class="ico" width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M11.1 12.08c-2.33-4.51-.5-8.48.53-10.07C6.27 2.2 1.98 6.59 1.98 12c0 .14.02.28.02.42.62-.27 1.29-.42 2-.42 1.66 0 3.18.83 4.1 2.15A4.01 4.01 0 0 1 11 18c0 1.52-.87 2.83-2.12 3.51.98.32 2.03.5 3.11.5 3.5 0 6.58-1.8 8.37-4.52-2.36.23-6.98-.97-9.26-5.41z"/></svg></span><span>halalkola Ai</span></div><button id="top-settings-btn" class="top-icon-btn" type="button" aria-label="تنظیمات" onclick="switchTab(\'settings\')"><svg class="ico" width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg></button></div></header>',
+          '  <main class="main-wrap">',
+          '    <section id="tab-home"><div class="home-stack">',
+          '      <div id="sync-banner" class="sync-banner"><span id="sync-banner-icon" style="color:var(--emerald);"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg></span><span id="sync-banner-text">در حال اتصال به سرور خانه بهداشت...</span></div>',
+          '      <div class="m3-card clock-card"><div><div style="display:flex;align-items:center;gap:5px;color:var(--muted);font-size:0.75rem;font-weight:600;margin-bottom:2px;"><span style="color:var(--primary);"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zm0-12H5V6h14v2z"/></svg></span><span>تاریخ امروز</span></div><div id="jalali-date-text" style="font-size:0.9rem;font-weight:700;">—</div></div><div class="clock-pill"><div class="clock-pill-lbl"><span>ساعت تهران</span></div><div id="tehran-clock" class="clock-pill-time">--:--:--</div></div></div>',
+          '      <div id="power-card" class="m3-card power-card"><div id="power-glow" class="power-glow"></div><div class="power-top"><div style="display:flex;align-items:center;gap:9px;"><div id="power-icon-box" class="icon-box"></div><div><div style="font-size:0.94rem;font-weight:800;">وضعیت قطعی برق</div><div style="font-size:0.72rem;color:var(--muted);">سرور خانه بهداشت</div></div></div><div id="power-badge" class="status-pill"><span class="status-dot"></span><span id="power-badge-text">در انتظار برنامه</span></div></div><div id="power-headline" class="power-headline">در حال دریافت اطلاعات...</div><div class="sub-box"><span id="power-subtext">در حال همگام‌سازی با سرور خانه بهداشت</span></div></div>',
+          '      <div class="market-grid">',
+          '        <div class="m3-card price-mini-card" style="border-color:rgba(16,185,129,0.42);"><div class="price-mini-head"><div class="icon-box" style="width:30px;height:30px;border-radius:9px;background:rgba(16,185,129,0.16);color:var(--emerald);"><svg class="ico" width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z"/></svg></div><div class="price-mini-title">دلار آزاد</div></div><div class="price-mini-foot"><div id="usd-price" class="price-val">—</div><div class="price-unit" style="color:var(--emerald);">تومان</div></div></div>',
+          '        <div class="m3-card price-mini-card" style="border-color:rgba(245,183,0,0.45);"><div class="price-mini-head"><div class="icon-box" style="width:30px;height:30px;border-radius:9px;background:rgba(245,183,0,0.18);color:var(--gold);"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5L2 9l10 12L22 9l-3-6zM9.62 8l1.5-3h1.76l1.5 3H9.62zM11 10v6.68L5.44 10H11zm2 0h5.56L13 16.68V10zm6.26-2h-2.65l-1.5-3h2.65l1.5 3zM6.24 5h2.65l-1.5 3H4.74l1.5-3z"/></svg></div><div class="price-mini-title">طلای ۱۸ عیار</div></div><div class="price-mini-foot"><div id="gold-price" class="price-val">—</div><div class="price-unit" style="color:var(--gold);">تومان</div></div></div>',
+          '      </div>',
+          '      <div style="display:flex;flex-direction:column;gap:5px;align-items:center;"><button id="refresh-btn" class="btn btn-primary" type="button" onclick="refreshDashboard(true)"><svg class="ico" width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M17.65 6.35A7.958 7.958 0 0 0 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08A5.99 5.99 0 0 1 12 18c-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg><span>بروزرسانی اطلاعات</span></button><div id="last-updated-note" style="font-size:0.75rem;color:var(--muted);">متصل به سرور خانه بهداشت</div></div>',
+          '    </div></section>',
+          '    <section id="tab-taatili" class="hidden"><div style="display:flex;flex-direction:column;gap:10px;">',
+          '      <div id="taatili-hero-card" class="m3-card"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px;"><div style="display:flex;align-items:center;gap:9px;"><div id="taatili-hero-icon" class="icon-box" style="background:rgba(239,68,68,0.16);color:#EF4444;"></div><div><div style="font-size:0.96rem;font-weight:800;">وضعیت تعطیلی مدارس</div><div id="taatili-jalali" style="font-size:0.76rem;color:var(--muted);">در حال دریافت...</div></div></div><button class="btn btn-outline" style="min-height:34px;padding:4px 10px;font-size:0.76rem;" type="button" onclick="fetchTaatili(true)">بروزرسانی</button></div><div id="taatili-today-box" style="margin-top:10px;font-size:0.86rem;color:var(--muted);"></div></div>',
+          '      <div class="m3-card"><div style="font-size:0.9rem;font-weight:700;margin-bottom:8px;">فهرست روزهای ثبت‌شده تعطیلی مدارس</div><div id="taatili-list" style="display:flex;flex-direction:column;gap:8px;"></div></div>',
+          '    </div></section>',
+          '    <section id="tab-weather" class="hidden"><div style="display:flex;flex-direction:column;gap:10px;">',
+          '      <div class="m3-card" style="display:flex;flex-direction:column;gap:8px;">',
+          '        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;"><div><div id="wx-active-loc" style="font-size:0.95rem;font-weight:800;">بابل، مازندران</div><div id="wx-loc-mode" style="font-size:0.74rem;color:var(--muted);">شهر پیش‌فرض</div></div><button class="btn btn-outline" style="min-height:34px;padding:4px 10px;font-size:0.76rem;" type="button" onclick="refreshCurrentWeather()">بروزرسانی</button></div>',
+          '        <div style="display:flex;gap:7px;flex-wrap:wrap;"><button class="btn btn-tonal" style="flex:1;min-height:36px;font-size:0.8rem;" type="button" onclick="requestGpsWeather()"><span>موقعیت من (GPS)</span></button><button id="wx-reset-babol-btn" class="btn btn-outline hidden" style="min-height:36px;font-size:0.8rem;" type="button" onclick="loadDefaultWeather()"><span>بازگشت به بابل</span></button></div>',
+          '        <div id="wx-notice" class="sub-box hidden"></div>',
+          '        <div style="display:flex;gap:7px;align-items:center;"><div class="wx-search-wrap"><input id="wx-search-input" class="m3-input" type="text" placeholder="جست‌وجوی شهر (مثلاً تهران، ساری)" autocomplete="off"><div id="wx-search-results" class="wx-dropdown hidden"></div></div><button class="btn btn-primary" style="width:auto;height:40px;padding:0 12px;font-size:0.8rem;" type="button" onclick="searchCities()">جست‌وجو</button></div>',
+          '      </div>',
+          '      <div id="wx-content" style="display:flex;flex-direction:column;gap:10px;"></div>',
+          '    </div></section>',
+          '    <section id="tab-settings" class="hidden"><div style="display:flex;flex-direction:column;gap:10px;">',
+          '      <div class="m3-card" style="display:flex;flex-direction:column;gap:8px;"><div style="display:flex;align-items:center;justify-content:space-between;"><strong style="font-size:0.88rem;">هشدارهای مرورگر</strong><button id="notif-toggle-btn" class="btn btn-tonal" style="min-height:34px;padding:4px 10px;font-size:0.76rem;" type="button" onclick="toggleNotifications()">غیرفعال</button></div><button class="btn btn-outline" style="width:100%;min-height:36px;font-size:0.8rem;" type="button" onclick="sendTestNotification()">ارسال نوتیفیکیشن آزمایشی</button><div id="notif-status-note" class="hidden" style="font-size:0.76rem;color:var(--primary);"></div></div>',
+          '      <div class="m3-card" style="display:flex;flex-direction:column;gap:8px;"><strong style="font-size:0.88rem;">ظاهر برنامه (حالت روز و شب)</strong><div class="opt-grid"><button id="theme-opt-system" class="opt-pill" type="button" onclick="setThemeMode(\'system\')">هماهنگ با سیستم</button><button id="theme-opt-light" class="opt-pill" type="button" onclick="setThemeMode(\'light\')">روشن (روز)</button><button id="theme-opt-dark" class="opt-pill" type="button" onclick="setThemeMode(\'dark\')">تاریک (شب)</button></div></div>',
+          '      <div class="m3-card" style="display:flex;flex-direction:column;gap:8px;"><strong style="font-size:0.88rem;">بروزرسانی خودکار اطلاعات</strong><div class="opt-grid"><button id="refresh-opt-30" class="opt-pill" type="button" onclick="setRefreshInterval(30)">هر ۳۰ ثانیه</button><button id="refresh-opt-60" class="opt-pill" type="button" onclick="setRefreshInterval(60)">هر ۱ دقیقه</button><button id="refresh-opt-0" class="opt-pill" type="button" onclick="setRefreshInterval(0)">دستی</button></div></div>',
+          '      <div class="m3-card" style="display:flex;align-items:center;gap:10px;padding:11px 13px;"><span class="brand-logo" style="width:36px;height:36px;border-radius:10px;"><svg class="ico" width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M11.1 12.08c-2.33-4.51-.5-8.48.53-10.07C6.27 2.2 1.98 6.59 1.98 12c0 .14.02.28.02.42.62-.27 1.29-.42 2-.42 1.66 0 3.18.83 4.1 2.15A4.01 4.01 0 0 1 11 18c0 1.52-.87 2.83-2.12 3.51.98.32 2.03.5 3.11.5 3.5 0 6.58-1.8 8.37-4.52-2.36.23-6.98-.97-9.26-5.41z"/></svg></span><div><div style="font-weight:800;font-size:0.9rem;">halalkola Ai 1.6.1</div><div style="font-size:0.74rem;color:var(--muted);">طراحی و توسعه: Mohammadreza Hashemi</div></div></div>',
+          '    </div></section>',
+          '  </main>',
+          '  <nav class="bottom-nav"><div class="bottom-nav-inner">',
+          '    <button id="nav-home" class="nav-btn active" type="button" onclick="switchTab(\'home\')"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg><span>صفحه اصلی</span></button>',
+          '    <button id="nav-taatili" class="nav-taatili-center" type="button" onclick="switchTab(\'taatili\')"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82zM12 3 1 9l11 6 9-4.91V17h2V9L12 3z"/></svg><span>تعطیلی مدارس</span></button>',
+          '    <button id="nav-weather" class="nav-btn" type="button" onclick="switchTab(\'weather\')"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z"/></svg><span>هواشناسی</span></button>',
+          '  </div></nav>',
+          '  <script>',
+          '    const SVG_PATHS={check:"M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z",info:"M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z",schedule:"M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z",bolt:"M11 21h-1l1-7H7.5c-.58 0-.57-.32-.38-.66.19-.34.05-.08.07-.12C8.48 10.94 10.42 7.54 13 3h1l-1 7h3.5c.49 0 .56.33.47.51l-.07.15C12.96 17.55 11 21 11 21z",power_off:"M18 14.49V9c0-1.1-.9-2-2-2V3h-2v4h-3.88l7.69 7.69c.12-.2.19-.44.19-.69zM10 3H8v1.88l2 2zm11.19 18.19L3.51 3.51a.996.996 0 0 0-1.41 0c-.39.39-.39 1.02 0 1.41l4.46 4.46C6.21 9.81 6 10.38 6 11v3.5l3.5 3.5V21h5v-3l1.61-1.61 3.67 3.67c.39.39 1.02.39 1.41 0 .39-.39.39-1.02 0-1.41z",refresh:"M17.65 6.35A7.958 7.958 0 0 0 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08A5.99 5.99 0 0 1 12 18c-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z",location:"M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 1 0 5z",sunny:"M6.76 4.84l-1.8-1.79-1.41 1.41 1.79 1.79 1.42-1.41zM4 10.5H1v2h3v-2zm9-9.95h-2V3.5h2V.55zm7.45 3.91-1.41-1.41-1.79 1.79 1.41 1.41 1.79-1.79zm-3.21 13.7 1.79 1.8 1.41-1.41-1.8-1.79-1.4 1.4zM20 10.5v2h3v-2h-3zm-8-5c-3.31 0-6 2.69-6 6s2.69 6 6 6 6-2.69 6-6-2.69-6-6-6z",nights:"M11.1 12.08c-2.33-4.51-.5-8.48.53-10.07C6.27 2.2 1.98 6.59 1.98 12c0 .14.02.28.02.42.62-.27 1.29-.42 2-.42 1.66 0 3.18.83 4.1 2.15A4.01 4.01 0 0 1 11 18c0 1.52-.87 2.83-2.12 3.51.98.32 2.03.5 3.11.5 3.5 0 6.58-1.8 8.37-4.52-2.36.23-6.98-.97-9.26-5.41z",cloud:"M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z",grain:"M10 12c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zM6 8c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z",water_drop:"M12 2c-5.33 4.55-8 8.48-8 11.8 0 4.98 3.8 8.2 8 8.2s8-3.22 8-8.2c0-3.32-2.67-7.25-8-11.8z",snow:"M22 11h-4.17l3.24-3.24-1.41-1.42L15 11h-2V9l4.66-4.66-1.42-1.41L13 6.17V2h-2v4.17L7.76 2.93 6.34 4.34 11 9v2H9L4.34 6.34 2.93 7.76 6.17 11H2v2h4.17l-3.24 3.24 1.41 1.42L9 13h2v2l-4.66 4.66 1.42 1.41L11 17.83V22h2v-4.17l3.24 3.24 1.42-1.41L13 15v-2h2l4.66 4.66 1.41-1.42L17.83 13H22v-2z",thermostat:"M15 13V5c0-1.66-1.34-3-3-3S9 3.34 9 5v8c-1.21.91-2 2.37-2 4 0 2.76 2.24 5 5 5s5-2.24 5-5c0-1.63-.79-3.09-2-4z",air:"M14.5 17c0 1.65-1.35 3-3 3s-3-1.35-3-3h2c0 .55.45 1 1 1s1-.45 1-1-.45-1-1-1H2v-2h9.5c1.65 0 3 1.35 3 3z",twilight:"M12 18c-3.31 0-6-2.69-6-6s2.69-6 6-6 6 2.69 6 6-2.69 6-6 6z",event_busy:"M9.31 17l2.44-2.44L14.19 17l1.06-1.06-2.44-2.44 2.44-2.44L14.19 10l-2.44 2.44L9.31 10l-1.06 1.06 2.44 2.44-2.44 2.44L9.31 17z",event_ok:"M16.53 11.06 15.47 10l-4.88 4.88-2.12-2.12-1.06 1.06L10.59 17l5.94-5.94z"};',
+          '    const TEHRAN_TIME_FMT=new Intl.DateTimeFormat("fa-IR",{timeZone:"Asia/Tehran",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false});',
+          '    const TEHRAN_SHORT_FMT=new Intl.DateTimeFormat("fa-IR",{timeZone:"Asia/Tehran",hour:"2-digit",minute:"2-digit",hour12:false});',
+          '    const TEHRAN_DATE_FMT=new Intl.DateTimeFormat("fa-IR-u-ca-persian",{timeZone:"Asia/Tehran",weekday:"long",year:"numeric",month:"long",day:"numeric"});',
+          '    const TEHRAN_ISO_FMT=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Tehran",year:"numeric",month:"2-digit",day:"2-digit"});',
+          '    const DAILY_DATE_FMT=new Intl.DateTimeFormat("fa-IR-u-ca-persian",{weekday:"short",month:"short",day:"numeric"});',
+          '    const NUM_FMT=new Intl.NumberFormat("fa-IR");',
+          '    let activeTab="home",weatherLoaded=false,hasPlayedHomeConfetti=false,confettiRaf=null,isFirstSync=true,refreshTimer=null,refreshSec=60,clockTimer=null,lastClockText="",searchTimer=null,demoRefreshCount=0;',
+          '    const OFFLINE_CITIES=[{name:"بابل",admin1:"مازندران",country:"ایران",display_name:"بابل، مازندران، ایران",baseTemp:17,humidity:74,wind:11,icon:"partly_cloudy_day",cond:"نیمه‌ابری و مطبوع"},{name:"ساری",admin1:"مازندران",country:"ایران",display_name:"ساری، مازندران، ایران",baseTemp:18,humidity:71,wind:13,icon:"clear_day",cond:"آفتابی با نسیم ملایم"},{name:"تهران",admin1:"تهران",country:"ایران",display_name:"تهران، ایران",baseTemp:14,humidity:38,wind:16,icon:"clear_day",cond:"صاف و آفتابی"},{name:"مشهد",admin1:"خراسان رضوی",country:"ایران",display_name:"مشهد، خراسان رضوی، ایران",baseTemp:11,humidity:44,wind:19,icon:"partly_cloudy_day",cond:"کمی ابری و خنک"},{name:"اصفهان",admin1:"اصفهان",country:"ایران",display_name:"اصفهان، ایران",baseTemp:15,humidity:29,wind:14,icon:"clear_day",cond:"آفتابی و صاف"},{name:"شیراز",admin1:"فارس",country:"ایران",display_name:"شیراز، فارس، ایران",baseTemp:19,humidity:34,wind:12,icon:"clear_day",cond:"صاف و بهاری"},{name:"تبریز",admin1:"آذربایجان شرقی",country:"ایران",display_name:"تبریز، آذربایجان شرقی، ایران",baseTemp:6,humidity:58,wind:21,icon:"snow",cond:"سرد همراه با برف سبک"},{name:"رشت",admin1:"گیلان",country:"ایران",display_name:"رشت، گیلان، ایران",baseTemp:14,humidity:86,wind:12,icon:"rain",cond:"بارانی و مرطوب"}];',
+          '    function lsGet(k){try{return localStorage.getItem(k);}catch(e){return null;}}',
+          '    function lsSet(k,v){try{localStorage.setItem(k,v);}catch(e){}}',
+          '    function svg(n,s){return "<svg class=\'ico\' width=\'"+(s||20)+"\' height=\'"+(s||20)+"\' viewBox=\'0 0 24 24\' fill=\'currentColor\'><path d=\'"+(SVG_PATHS[n]||SVG_PATHS.info)+"\'/></svg>";}',
+          '    function faDigits(v){return String(v==null?"":v).replace(/[0-9]/g,function(d){return "۰۱۲۳۴۵۶۷۸۹"[Number(d)];});}',
+          '    function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}',
+          '    function fmtNum(v){return v==null||Number.isNaN(Number(v))?"—":NUM_FMT.format(Number(v));}',
+          '    function fmtHour(iso){var m=String(iso||"").match(/T(\\d{2}:\\d{2})/);return m?faDigits(m[1]):faDigits(iso);}',
+          '    function fmtDateFa(d){try{return DAILY_DATE_FMT.format(new Date(d+"T12:00:00Z"));}catch(e){return d;}}',
+          '    function addDaysIso(days){return TEHRAN_ISO_FMT.format(new Date(Date.now()+days*86400000));}',
+          '    function formatJalaliOffset(days){try{return TEHRAN_DATE_FMT.format(new Date(Date.now()+days*86400000));}catch(e){return addDaysIso(days);}}',
+          '    function buildDemoDashboardData(){var todayIso=TEHRAN_ISO_FMT.format(new Date()),todayJalali=TEHRAN_DATE_FMT.format(new Date()),mod=demoRefreshCount%3,e;if(mod===0)e={date:todayIso,jalali:todayJalali,no_outage:true,status:"no_outage",outage_time:null};else if(mod===1)e={date:todayIso,jalali:todayJalali,no_outage:false,status:"outage",outage_time:"14:00 تا 16:00"};else e={date:todayIso,jalali:todayJalali,no_outage:false,status:"pending",outage_time:null};var u=((demoRefreshCount%5)-2)*150,g=((demoRefreshCount%5)-2)*18000;return {ok:true,electricity:e,market:{usd:{price:84500+u},gold_18k:{price:6480000+g}}};}',
+          '    function buildDemoTaatiliData(){var i1={date:addDaysIso(1),jalali:formatJalaliOffset(1),title:"تعطیلی مدارس استان مازندران",levels:"همه مقاطع تحصیلی",reason:"برودت هوا و صرفه‌جویی در مصرف انرژی",is_closed:true},i2={date:addDaysIso(2),jalali:formatJalaliOffset(2),title:"تعطیلی مدارس شهرستان بابل",levels:"مقطع ابتدایی و متوسطه اول",reason:"بارش برف و یخبندان معابر",is_closed:true};return {date:TEHRAN_ISO_FMT.format(new Date()),jalali:TEHRAN_DATE_FMT.format(new Date()),today_closed:false,next_item:i1,holidays:[i1,i2]};}',
+          '    function buildDemoWeatherPayload(c,isDef){var now=new Date(),bt=c.baseTemp!=null?c.baseTemp:17,bi=c.icon||"partly_cloudy_day",bc=c.cond||"نیمه‌ابری و مطبوع",hum=c.humidity!=null?c.humidity:72,wnd=c.wind!=null?c.wind:12,hourly=[],ch=Number(new Intl.DateTimeFormat("en-US",{timeZone:"Asia/Tehran",hour:"2-digit",hour12:false}).format(now))%24;for(var i=0;i<24;i++){var h=(ch+i)%24,hh=String(h).padStart(2,"0"),t=bt+Math.round(Math.sin(((h-6)/24)*Math.PI*2)*4),ic=bi==="clear_day"&&(h<6||h>=19)?"clear_night":bi;hourly.push({time:addDaysIso(h<ch?1:0)+"T"+hh+":00",temperature:t,apparent_temperature:t-1,precipitation_probability:ic==="rain"||ic==="snow"?65:15,icon:ic});}var dayCfgs=[{icon:bi,cond:bc,pop:15,mm:0},{icon:"clear_day",cond:"صاف و آفتابی",pop:5,mm:0},{icon:"partly_cloudy_day",cond:"کمی ابری",pop:20,mm:0.2},{icon:"rain",cond:"بارش باران پراکنده",pop:75,mm:8.5}];var daily=dayCfgs.map(function(cfg,idx){return {date:addDaysIso(idx),icon:cfg.icon,condition_fa:cfg.cond,temp_max:bt+3-(idx%3),temp_min:bt-6+(idx%2),apparent_temp_max:bt+2,apparent_temp_min:bt-7,precipitation_probability:cfg.pop,precipitation:cfg.mm,sunrise:addDaysIso(idx)+"T06:48",sunset:addDaysIso(idx)+"T17:12"};});return {ok:true,data:{location:{city:c.city||c.name||"Babol",admin1:c.admin1||"",country:c.country||"ایران",is_default:!!isDef},current:{temperature:bt,apparent_temperature:bt-1,humidity:hum,wind_speed:wnd,wind_direction_fa:"شمال‌شرقی",icon:bi,condition_fa:bc},hourly:hourly,daily:daily}};}',
+          '    function applyTheme(mode){var sys=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches,dark=mode==="dark"||(mode==="system"&&sys);document.documentElement.setAttribute("data-theme",dark?"dark":"light");["system","light","dark"].forEach(function(m){var el=document.getElementById("theme-opt-"+m);if(el)el.classList.toggle("selected",m===mode);});}',
+          '    function setThemeMode(mode){lsSet("hk_theme",mode);applyTheme(mode);}',
+          '    function restartRefreshTimer(){if(refreshTimer){clearInterval(refreshTimer);refreshTimer=null;}if(refreshSec>0&&!document.hidden)refreshTimer=setInterval(function(){refreshDashboard(false);},refreshSec*1000);}',
+          '    function setRefreshInterval(sec){refreshSec=sec;lsSet("hk_refresh_sec",String(sec));[30,60,0].forEach(function(v){var el=document.getElementById("refresh-opt-"+v);if(el)el.classList.toggle("selected",v===sec);});restartRefreshTimer();}',
+          '    function switchTab(tab){if(activeTab===tab)return;activeTab=tab;stopConfetti();["home","taatili","weather","settings"].forEach(function(t){document.getElementById("tab-"+t).classList.toggle("hidden",t!==tab);});document.getElementById("nav-home").classList.toggle("active",tab==="home");document.getElementById("nav-taatili").classList.toggle("active",tab==="taatili");document.getElementById("nav-weather").classList.toggle("active",tab==="weather");document.getElementById("top-settings-btn").classList.toggle("active",tab==="settings");if(tab==="weather"&&!weatherLoaded){weatherLoaded=true;initWeather();}if(tab==="taatili")fetchTaatili(false);}',
+          '    function updateClock(){var t=TEHRAN_TIME_FMT.format(new Date());if(t!==lastClockText){lastClockText=t;document.getElementById("tehran-clock").textContent=t;}var d=document.getElementById("jalali-date-text");if(d.textContent==="—")d.textContent=TEHRAN_DATE_FMT.format(new Date());}',
+          '    function startClock(){if(clockTimer)clearInterval(clockTimer);updateClock();clockTimer=setInterval(updateClock,1000);}',
+          '    function stopConfetti(){if(confettiRaf){cancelAnimationFrame(confettiRaf);confettiRaf=null;}var c=document.getElementById("confetti-canvas");if(c){var ctx=c.getContext("2d");if(ctx)ctx.clearRect(0,0,c.width,c.height);c.classList.add("hidden");}}',
+          '    function launchConfettiOnce(){if(hasPlayedHomeConfetti||activeTab!=="home")return;hasPlayedHomeConfetti=true;var c=document.getElementById("confetti-canvas"),ctx=c.getContext("2d");if(!ctx)return;c.classList.remove("hidden");var dpr=Math.min(window.devicePixelRatio||1,2);c.width=window.innerWidth*dpr;c.height=window.innerHeight*dpr;var cols=["#F5B700","#10B981","#38BDF8","#FB7185","#FB923C"],parts=[];for(var i=0;i<54;i++)parts.push({x:Math.random(),y0:-0.05-Math.random()*0.6,sy:0.25+Math.random()*0.25,sway:10+Math.random()*18,freq:2+Math.random()*2,phase:Math.random()*6,sz:6+Math.random()*5,spin:(Math.random()<0.5?1:-1)*(1.6+Math.random()*2.4),col:cols[i%cols.length]});var st=performance.now();function frame(now){var sec=(now-st)/1000;if(sec>=4.5){stopConfetti();return;}ctx.clearRect(0,0,c.width,c.height);ctx.globalAlpha=sec>3.4?Math.max(0,(4.5-sec)/1.1):0.92;for(var i=0;i<parts.length;i++){var p=parts[i],py=p.y0+p.sy*sec;if(py>=-0.1&&py<=1.08){var x=p.x*c.width+Math.sin(sec*p.freq+p.phase)*p.sway*dpr,y=py*c.height,sz=p.sz*dpr,a=p.spin*sec;ctx.fillStyle=p.col;ctx.setTransform(Math.cos(a),Math.sin(a),-Math.sin(a),Math.cos(a),x,y);ctx.fillRect(-sz*0.5,-sz*0.35,sz,sz*0.7);ctx.setTransform(1,0,0,1,0,0);}}confettiRaf=requestAnimationFrame(frame);}confettiRaf=requestAnimationFrame(frame);}',
+          '    function renderDashboardData(data,ms){document.getElementById("sync-banner-icon").classList.remove("spin");document.getElementById("sync-banner").className="sync-banner";document.getElementById("sync-banner-icon").innerHTML=svg("check",16);document.getElementById("sync-banner-icon").style.color="var(--emerald)";document.getElementById("sync-banner-text").textContent="همگام‌سازی موفق در "+faDigits(ms)+" میلی‌ثانیه";var e=data.electricity||{};if(e.jalali)document.getElementById("jalali-date-text").textContent=e.jalali;var pCard=document.getElementById("power-card"),pGlow=document.getElementById("power-glow"),pBox=document.getElementById("power-icon-box"),pBadge=document.getElementById("power-badge"),accent="var(--amber)",ico="bolt",bLbl="در انتظار برنامه",hLbl="برنامه قطعی برق امروز هنوز ثبت نشده است",sLbl="لطفاً کمی بعد دوباره بررسی کنید";if(e.no_outage){accent="var(--emerald)";ico="check";bLbl="برق وصل است";hLbl="امروز قطعی برق نداریم";sLbl="برق در طول روز برقرار است";if(isFirstSync&&activeTab==="home")launchConfettiOnce();}else if(e.outage_time){accent="var(--coral)";ico="power_off";bLbl="قطعی برق";hLbl="ساعت "+faDigits(e.outage_time);sLbl="زمان احتمالی قطعی برق امروز";}isFirstSync=false;pCard.style.borderColor=accent;pGlow.style.background="radial-gradient(circle at 18% 22%, "+accent+", transparent 68%)";pBox.style.background="color-mix(in srgb, "+accent+" 18%, transparent)";pBox.style.color=accent;pBox.innerHTML=svg(ico,20);pBadge.style.color=accent;pBadge.style.background="color-mix(in srgb, "+accent+" 15%, transparent)";document.getElementById("power-badge-text").textContent=bLbl;document.getElementById("power-headline").textContent=hLbl;document.getElementById("power-subtext").textContent=sLbl;document.getElementById("usd-price").textContent=fmtNum(data.market.usd.price);document.getElementById("gold-price").textContent=fmtNum(data.market.gold_18k.price);document.getElementById("last-updated-note").textContent="آخرین بروزرسانی: ساعت "+TEHRAN_SHORT_FMT.format(new Date());}',
+          '    function refreshDashboard(manual){var btn=document.getElementById("refresh-btn");if(manual){demoRefreshCount++;btn.disabled=true;document.getElementById("sync-banner").className="sync-banner syncing";document.getElementById("sync-banner-icon").innerHTML=svg("refresh",16);document.getElementById("sync-banner-icon").classList.add("spin");document.getElementById("sync-banner-text").textContent="در حال بروزرسانی اطلاعات...";setTimeout(function(){renderDashboardData(buildDemoDashboardData(),14);btn.disabled=false;},240);}else renderDashboardData(buildDemoDashboardData(),12);}',
+          '    function fetchTaatili(){var d=buildDemoTaatiliData();document.getElementById("taatili-jalali").textContent=d.jalali;var hero=document.getElementById("taatili-hero-card"),hi=document.getElementById("taatili-hero-icon");hero.className="m3-card taatili-hero-upcoming";hi.style.background="rgba(245,158,11,0.18)";hi.style.color="var(--amber)";hi.innerHTML=svg("schedule",20);var n=d.next_item;document.getElementById("taatili-today-box").innerHTML="<div style=\'font-weight:800;font-size:0.86rem;color:var(--amber);margin-bottom:7px;\'>امروز مدارس دایر است — تعطیلی پیش‌رو ثبت شده است</div><div style=\'border:1px solid rgba(245,158,11,0.35);border-radius:12px;padding:8px 10px;background:var(--bg);\'><div style=\'font-weight:800;color:#EF4444;font-size:0.86rem;\'>"+esc(n.title)+"</div><div style=\'font-size:0.78rem;margin-top:2px;\'>تاریخ: "+esc(n.jalali)+"</div><div style=\'font-size:0.76rem;color:var(--muted);\'>مقاطع: "+esc(n.levels)+"</div></div>";document.getElementById("taatili-list").innerHTML=d.holidays.map(function(h){return "<div style=\'border:1px solid var(--outline);border-radius:12px;padding:8px 10px;background:var(--bg);display:flex;justify-content:space-between;align-items:center;gap:8px;\'><div><div style=\'font-weight:700;font-size:0.84rem;\'>"+esc(h.title)+"</div><div style=\'font-size:0.75rem;color:var(--muted);\'>"+esc(h.jalali)+" · "+esc(h.levels)+"</div></div><span class=\'status-pill\' style=\'color:#EF4444;\'>تعطیل</span></div>";}).join("");}',
+          '    function wxSvg(code,s){if(code==="clear_day")return "<span style=\'color:var(--gold)\'>"+svg("sunny",s)+"</span>";if(code==="clear_night")return "<span style=\'color:#93C5FD\'>"+svg("nights",s)+"</span>";if(code==="rain")return "<span style=\'color:var(--sky)\'>"+svg("water_drop",s)+"</span>";if(code==="snow")return "<span style=\'color:#BAE6FD\'>"+svg("snow",s)+"</span>";return "<span style=\'color:var(--amber)\'>"+svg("cloud",s)+"</span>";}',
+          '    function setWxNotice(m){var el=document.getElementById("wx-notice");if(!m){el.classList.add("hidden");}else{el.innerHTML=svg("info",15)+"<span>"+esc(m)+"</span>";el.classList.remove("hidden");}}',
+          '    function renderWeather(p){var d=p.data,loc=d.location,cur=d.current;document.getElementById("wx-active-loc").textContent=loc.city==="Babol"||loc.city==="بابل"?"بابل، مازندران":[loc.city,loc.admin1].filter(Boolean).join("، ");document.getElementById("wx-loc-mode").textContent=loc.is_default?"شهر پیش‌فرض":"موقعیت انتخابی";document.getElementById("wx-reset-babol-btn").classList.toggle("hidden",!!loc.is_default);var hh=d.hourly.slice(0,10).map(function(h){return "<div class=\'wx-hour-card\'><div style=\'font-size:0.72rem;color:var(--muted);font-weight:700;\'>"+fmtHour(h.time)+"</div>"+wxSvg(h.icon,20)+"<div style=\'font-size:0.92rem;font-weight:800;\'>"+fmtNum(h.temperature)+"°</div></div>";}).join("");var dd=d.daily.map(function(x){return "<div class=\'wx-daily-card\'><div style=\'display:flex;justify-content:space-between;align-items:center;\'><div style=\'display:flex;align-items:center;gap:8px;\'>"+wxSvg(x.icon,20)+"<div><div style=\'font-weight:700;font-size:0.84rem;\'>"+fmtDateFa(x.date)+"</div><div style=\'font-size:0.74rem;color:var(--muted);\'>"+esc(x.condition_fa)+"</div></div></div><div style=\'font-weight:800;font-size:0.86rem;\'>"+fmtNum(x.temp_max)+"° / "+fmtNum(x.temp_min)+"°</div></div></div>";}).join("");document.getElementById("wx-content").innerHTML="<div class=\'m3-card\' style=\'display:flex;flex-direction:column;gap:10px;\'><div style=\'display:flex;justify-content:space-between;align-items:center;\'><div><div style=\'font-size:0.76rem;color:var(--muted);\'>وضعیت فعلی هوا</div><div class=\'wx-hero-temp\'>"+fmtNum(cur.temperature)+"°</div><div style=\'font-weight:700;font-size:0.86rem;color:var(--primary);\'>"+esc(cur.condition_fa)+"</div></div><div class=\'icon-box\' style=\'width:54px;height:54px;border-radius:16px;background:var(--surface-var);\'>"+wxSvg(cur.icon,32)+"</div></div><div class=\'wx-metrics\'><div><div style=\'font-weight:800;font-size:0.88rem;\'>"+fmtNum(cur.apparent_temperature)+"°</div><div style=\'font-size:0.7rem;color:var(--muted);\'>محسوس</div></div><div><div style=\'font-weight:800;font-size:0.88rem;\'>"+fmtNum(cur.humidity)+"٪</div><div style=\'font-size:0.7rem;color:var(--muted);\'>رطوبت</div></div><div><div style=\'font-weight:800;font-size:0.88rem;\' dir=\'ltr\'>"+fmtNum(cur.wind_speed)+" km/h</div><div style=\'font-size:0.7rem;color:var(--muted);\'>باد</div></div></div></div><div style=\'font-weight:700;font-size:0.84rem;\'>پیش‌بینی ساعتی</div><div class=\'wx-hourly\'>"+hh+"</div><div style=\'font-weight:700;font-size:0.84rem;\'>روزهای آینده</div>"+dd;}',
+          '    function loadDefaultWeather(){setWxNotice("");lsSet("hk_weather_loc","");renderWeather(buildDemoWeatherPayload(OFFLINE_CITIES[0],true));}',
+          '    function refreshCurrentWeather(){setWxNotice("اطلاعات هواشناسی بروزرسانی شد.");initWeather();}',
+          '    function searchCities(){var inp=document.getElementById("wx-search-input"),drop=document.getElementById("wx-search-results"),q=inp.value.trim().toLowerCase();if(q.length<2){drop.classList.add("hidden");return;}var matches=OFFLINE_CITIES.filter(function(c){return (c.name+" "+c.display_name).toLowerCase().indexOf(q)!==-1;});if(!matches.length)matches=[{name:inp.value.trim(),admin1:"",country:"ایران",display_name:inp.value.trim(),baseTemp:16,humidity:48,wind:13,icon:"partly_cloudy_day",cond:"نیمه‌ابری"}];drop.innerHTML="";matches.forEach(function(item){var b=document.createElement("button");b.type="button";b.className="wx-drop-item";b.innerHTML=svg("location",15)+"<span>"+esc(item.display_name)+"</span>";b.onclick=function(){drop.classList.add("hidden");inp.value="";lsSet("hk_weather_loc",JSON.stringify(item));renderWeather(buildDemoWeatherPayload(item,item.name==="بابل"));};drop.appendChild(b);});drop.classList.remove("hidden");}',
+          '    function requestGpsWeather(){var g={city:"موقعیت فعلی (GPS)",admin1:"",country:"",baseTemp:18,humidity:64,wind:11,icon:"clear_day",cond:"صاف و مطبوع"};setWxNotice("موقعیت در حالت نمایشی تنظیم شد.");renderWeather(buildDemoWeatherPayload(g,false));}',
+          '    function initWeather(){try{var s=lsGet("hk_weather_loc");if(s){var p=JSON.parse(s);if(p&&p.name){renderWeather(buildDemoWeatherPayload(p,p.name==="بابل"));return;}}}catch(e){}loadDefaultWeather();}',
+          '    document.getElementById("wx-search-input").addEventListener("input",function(){clearTimeout(searchTimer);searchTimer=setTimeout(searchCities,160);});',
+          '    function toggleNotifications(){var n=lsGet("hk_notif_enabled")!=="1";lsSet("hk_notif_enabled",n?"1":"0");var btn=document.getElementById("notif-toggle-btn");btn.textContent=n?"فعال":"غیرفعال";btn.style.background=n?"var(--emerald)":"var(--primary-c)";btn.style.color=n?"#fff":"var(--on-primary-c)";var note=document.getElementById("notif-status-note");note.textContent=n?"هشدارهای نمایشی فعال شد.":"هشدارها غیرفعال شد.";note.classList.remove("hidden");}',
+          '    function sendTestNotification(){var note=document.getElementById("notif-status-note");note.textContent="نوتیفیکیشن آزمایشی نمایشی: امروز قطعی برق نداریم • هوا نیمه‌ابری است.";note.classList.remove("hidden");}',
+          '    (function boot(){startClock();applyTheme(lsGet("hk_theme")||"system");setRefreshInterval(Number(lsGet("hk_refresh_sec")||60));refreshDashboard(false);})();',
+          '  <' + '/script>',
+          '</body>',
+          '</html>',
+        ].join('\n');
+
+        var phoneFrame = document.getElementById('demo-phone-frame');
+        var fullFrame = document.getElementById('full-demo-frame');
+        if (phoneFrame) {
+          phoneFrame.srcdoc = DEMO_HTML;
+        }
+
+        // Lightweight desktop-only 3D tilt (without interfering with iframe scrolling/taps)
+        var phoneEl = document.getElementById('phone3d');
+        var stageEl = document.getElementById('preview');
+        if (
+          phoneEl &&
+          stageEl &&
+          window.matchMedia('(pointer: fine)').matches &&
+          !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        ) {
+          stageEl.addEventListener('mousemove', function (e) {
+            var r = stageEl.getBoundingClientRect();
+            var rx = -((e.clientY - r.top) / r.height - 0.5) * 6;
+            var ry = ((e.clientX - r.left) / r.width - 0.5) * 8;
+            phoneEl.style.animation = 'none';
+            phoneEl.style.transform =
+              'rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg) translateZ(6px)';
+          });
+          stageEl.addEventListener('mouseleave', function () {
+            phoneEl.style.transform = '';
+            phoneEl.style.animation = '';
+          });
+        }
+
+        // Install guide tabs
+        var guides = {
+          android: {
+            title: 'راهنمای نصب در اندروید',
+            note: 'سازگار با اندروید ۸ به بالا · بدون نیاز به ابزار جانبی',
+            steps: [
+              'روی دکمه «دانلود نسخه اندروید» کلیک کنید تا فایل نصبی (APK) دریافت شود.',
+              'فایل دانلود شده را باز کرده و در صورت درخواست سیستم، گزینه Allow from this source را فعال کنید.',
+              'دکمه Install را بزنید و پس از اتمام نصب، هلال‌کلا ای‌آی را اجرا کنید.',
+            ],
+          },
+          ios: {
+            title: 'راهنمای نصب در آیفون و آیپد',
+            note: 'توجه مهم: لینک دانلود را حتماً با مرورگر سافاری (Safari) باز کنید',
+            steps: [
+              'ابتدا مطمئن شوید صفحه را در مرورگر Safari باز کرده‌اید (نه داخل تلگرام یا اینستاگرام) و دانلود پروفایل را تایید کنید.',
+              'وارد تنظیمات آیفون (Settings) شوید؛ در بخش بالا یا قسمت General > VPN & Device Management گزینه Profile Downloaded را انتخاب کنید.',
+              'دکمه Install را بزنید و رمز گوشی را وارد کنید تا آیکون HalalKola AI به صفحه اصلی اضافه شود.',
+            ],
+          },
+          windows: {
+            title: 'راهنمای نصب در ویندوز (PWA)',
+            note: 'قابل اجرا در Chrome و Microsoft Edge روی ویندوز ۱۰ و ۱۱',
+            steps: [
+              'روی دکمه «باز کردن و نصب روی ویندوز» کلیک کنید تا نسخه وب‌اپلیکیشن باز شود.',
+              'در نوار آدرس مرورگر (سمت راست)، روی آیکون نصب (Install App) کلیک کنید.',
+              'گزینه Install را تایید کنید تا برنامه به صورت مستقل در منوی استارت و دسکتاپ شما قرار گیرد.',
+            ],
+          },
+        };
+
+        function renderGuide(key) {
+          var g = guides[key];
+          if (!g) return;
+          document.getElementById('guide-title').textContent = g.title;
+          document.getElementById('guide-note').textContent = g.note;
+          var list = document.getElementById('guide-list');
+          list.innerHTML = '';
+          g.steps.forEach(function (txt, idx) {
+            var li = document.createElement('li');
+            li.className = 'guide-item';
+            var num = document.createElement('span');
+            num.className = 'step-num font-latin tabular-nums';
+            num.textContent = String(idx + 1);
+            var p = document.createElement('p');
+            p.textContent = txt;
+            li.appendChild(num);
+            li.appendChild(p);
+            list.appendChild(li);
+          });
+        }
+        renderGuide('ios');
+
+        var gTabs = document.querySelectorAll('.guide-tab');
+        gTabs.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            gTabs.forEach(function (b) {
+              b.classList.remove('active');
+              b.setAttribute('aria-selected', 'false');
+            });
+            btn.classList.add('active');
+            btn.setAttribute('aria-selected', 'true');
+            renderGuide(btn.getAttribute('data-guide'));
+          });
+        });
+
+        // Safari warning modal
+        var iosModal = document.getElementById('ios-modal');
+        var triggers = document.querySelectorAll('.js-ios-trigger');
+        var iosCloseBtn = document.getElementById('ios-modal-close');
+        var confirmLink = document.getElementById('ios-confirm-link');
+        var copyBtn = document.getElementById('ios-copy-btn');
+
+        function openIosModal() {
+          iosModal.classList.add('open');
+        }
+        function closeIosModal() {
+          iosModal.classList.remove('open');
+        }
+
+        triggers.forEach(function (t) {
+          t.addEventListener('click', openIosModal);
+        });
+        iosCloseBtn.addEventListener('click', closeIosModal);
+        confirmLink.addEventListener('click', closeIosModal);
+        iosModal.addEventListener('click', function (e) {
+          if (e.target === iosModal) closeIosModal();
+        });
+        copyBtn.addEventListener('click', function () {
+          if (navigator.clipboard) {
+            navigator.clipboard.writeText(window.location.href).then(function () {
+              copyBtn.textContent = 'لینک کپی شد — در Safari باز کنید';
+              copyBtn.style.color = '#fcd34d';
+              setTimeout(function () {
+                copyBtn.textContent = 'کپی لینک صفحه برای باز کردن در Safari';
+                copyBtn.style.color = '';
+              }, 2500);
+            });
+          }
+        });
+
+        // Fullscreen Demo Modal
+        var demoModal = document.getElementById('full-demo-modal');
+        var openDemoBtn = document.getElementById('open-full-demo-btn');
+        var closeDemoBtn = document.getElementById('full-demo-close');
+
+        function openDemoModal() {
+          if (fullFrame && !fullFrame.srcdoc) {
+            fullFrame.srcdoc = DEMO_HTML;
+          }
+          demoModal.classList.add('open');
+        }
+        function closeDemoModal() {
+          demoModal.classList.remove('open');
+        }
+
+        openDemoBtn.addEventListener('click', openDemoModal);
+        closeDemoBtn.addEventListener('click', closeDemoModal);
+        demoModal.addEventListener('click', function (e) {
+          if (e.target === demoModal) closeDemoModal();
+        });
+
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') {
+            closeIosModal();
+            closeDemoModal();
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>
